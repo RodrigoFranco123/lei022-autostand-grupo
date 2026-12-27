@@ -16,8 +16,8 @@ A aplicação resolve a gestão centralizada de stock de viaturas, pedidos de te
 | Elemento | Branch sugerida | Responsabilidade | Pastas |
 | :--- | :--- | :--- | :--- |
 | **Elemento 1 (Rodrigo Franco)** | `feat/backend-core` | Repositório inicial, Base de dados PostgreSQL + Prisma ORM, `seed.js`, Autenticação JWT + bcrypt, RBAC/Ownership e API REST de `Viaturas` e `Reservas`. | `backend/prisma/`, `backend/server.js`, `backend/.env.example`, `.gitignore` |
-| **Elemento 2 (Colega 2)** | `feat/frontend-react` | Interface Web em React + Vite: catálogo público com filtros, login/registo, área de cliente (reservas) e painel de gestão de viaturas. | `frontend/` |
-| **Elemento 3 (Colega 3)** | `feat/cli-realtime-tests` | Comunicação alternativa (GraphQL / WebSockets), programa cliente independente (`cliente-cli/`), testes (Postman/automatizados) e documentação final. | `backend/graphql.js`, `backend/ws.js`, `cliente-cli/`, `tests/` |
+| **Elemento 2 (Tomás Lopes)** | `feat/frontend-react` | Interface Web em React + Vite: catálogo público com filtros, login/registo, área de cliente (reservas) e painel de gestão de viaturas. | `frontend/` |
+| **Elemento 3 (Miguel Silva)** | `feat/cli-realtime-tests` | Comunicação alternativa (GraphQL / WebSockets), programa cliente independente (`cliente-cli/`), testes (Postman/automatizados) e documentação final. | `backend/graphql.js`, `backend/ws.js`, `cliente-cli/`, `tests/` |
 
 ## 3. Instalação e Arranque (Parte 1 — Backend)
 
