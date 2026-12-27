@@ -1,0 +1,12 @@
+{
+  "name": "autostand-cliente-cli",
+  "version": "1.0.0",
+  "description": "Programa cliente independente (CLI) para o Projeto Aplicado AutoStand (LEI022)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
