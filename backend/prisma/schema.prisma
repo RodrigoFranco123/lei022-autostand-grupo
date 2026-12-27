@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CLIENTE
+  GESTOR
+  ADMIN
+}
+
+enum Combustivel {
+  GASOLINA
+  DIESEL
+  HIBRIDO
+  ELETRICO
+}
+
+enum EstadoViatura {
+  DISPONIVEL
+  RESERVADO
+  VENDIDO
+}
+
+enum EstadoReserva {
+  PENDENTE
+  CONFIRMADA
+  CANCELADA
+  CONCLUIDA
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  nome         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(CLIENTE)
+  criadoEm     DateTime  @default(now())
+  reservas     Reserva[]
+
+  @@map("users")
+}
+
+model Viatura {
+  id           Int           @id @default(autoincrement())
+  marca        String
+  modelo       String
+  ano          Int
+  quilometros  Int
+  preco        Decimal       @db.Decimal(10, 2)
+  combustivel  Combustivel
+  matricula    String        @unique
+  estado       EstadoViatura @default(DISPONIVEL)
+  descricao    String?
+  criadoEm     DateTime      @default(now())
+  reservas     Reserva[]
+
+  @@map("viaturas")
+}
+
+model Reserva {
+  id          Int           @id @default(autoincrement())
+  dataHora    DateTime
+  observacoes String?
+  estado      EstadoReserva @default(PENDENTE)
+  criadoEm    DateTime      @default(now())
+  userId      Int
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  viaturaId   Int
+  viatura     Viatura       @relation(fields: [viaturaId], references: [id], onDelete: Cascade)
+
+  @@map("reservas")
+}
